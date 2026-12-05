@@ -11,7 +11,7 @@ The intended data flow is:
 
 `External sources → RAW → STAGE → DWH → Analytical queries / Power BI`
 
-Potential initial tickers include AAPL, NVDA, and MSFT. Treat the company list, providers, date range, and modelling scope as decisions to confirm rather than immutable facts.
+Phase 0 settled the companies (top 10 big tech), data sources, time windows and known data risks; see `docs/phase0-decisions.md` before planning or changing ingestion. Revisit those decisions only with the user's agreement.
 
 ## 2. Expected technologies
 

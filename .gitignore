@@ -1,0 +1,11 @@
+# Local secrets: never commit
+.env
+
+# Python virtual environments
+poc/.venv/
+poc/venv/
+pipeline/.venv/
+pipeline/pipeline/.venv/
+__pycache__/
+.pytest_cache/
+

@@ -1,0 +1,26 @@
+# Local PostgreSQL for the warehouse. On first start with an empty volume the
+# official image runs every file in db/migrations in name order (001..005),
+# stopping on the first error. Later starts reuse the volume and run nothing.
+# Needs POSTGRES_PASSWORD in the git-ignored .env file next to this file.
+services:
+  postgres:
+    image: postgres:16
+    container_name: mst-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-market_sentiment}
+      POSTGRES_USER: ${POSTGRES_USER:-mst}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - mst_pgdata:/var/lib/postgresql/data
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+      - ./db/tests:/db-tests:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  mst_pgdata:
