@@ -1,0 +1,9 @@
+# Runtime
+yfinance==1.8.0          # daily prices (decided in Phase 0)
+pandas>=2.2              # yfinance returns DataFrames
+requests>=2.31          # Alpaca news API (already pulled in by yfinance)
+psycopg[binary]>=3.2     # PostgreSQL driver; binary wheel avoids a local libpq build on Windows
+# Local read-only data viewer (viewer_app.py)
+streamlit>=1.40
+# Tests
+pytest>=8
