@@ -180,6 +180,29 @@ SELECT pg_temp.expect_error(format($$INSERT INTO dwh.fact_daily_sentiment VALUES
 SELECT pg_temp.expect_error(format($$INSERT INTO dwh.fact_stock_price VALUES (20230103, 999, %s, 1, 1, 1, 1, 1, 1, NULL)$$, :src),
     '23503', 'price fact needs an existing stock');
 
+-- 006: data-quality results, ML tables ------------------------------------------
+INSERT INTO etl.dq_check_result (run_id, check_name, severity, failing_rows, description)
+VALUES (:rid, 'demo_check', 'warning', 3, 'demo');
+SELECT pg_temp.expect_true((SELECT NOT passed FROM etl.dq_check_result WHERE check_name = 'demo_check'),
+    'dq check with failing rows is not passed');
+SELECT pg_temp.expect_error(format($$INSERT INTO etl.dq_check_result (run_id, check_name, severity, failing_rows, description) VALUES (%s, 'x', 'info', 0, 'd')$$, :rid),
+    '23514', 'dq severity is error or warning');
+INSERT INTO dwh.ml_experiment (run_id, news_window, sentiment_model_key, target_rule, split_rule, feature_notes)
+VALUES (:rid, 'history_2021_2023', :mdl, 't', 's', 'f');
+SELECT experiment_key AS exp FROM dwh.ml_experiment \gset
+INSERT INTO dwh.dim_ml_model (model_name, feature_set, description) VALUES ('logreg', 'price', 'd');
+SELECT ml_model_key AS mlm FROM dwh.dim_ml_model \gset
+SELECT pg_temp.expect_error(format($$INSERT INTO dwh.fact_prediction VALUES (%s, %s, %s, 20230104, 20230103, 1, 0.6, true, true, 1.0)$$,
+                                   :exp, :mlm, :aapl),
+    '23514', 'prediction target day must come after the feature day');
+SELECT pg_temp.expect_error(format($$INSERT INTO dwh.fact_prediction VALUES (%s, %s, %s, 20230103, 20230104, 1, 1.6, true, true, 1.0)$$,
+                                   :exp, :mlm, :aapl),
+    '23514', 'prob_up is a probability');
+SELECT pg_temp.expect_error(format($$INSERT INTO dwh.fact_model_metric VALUES (%s, %s, 0, '2023-01-01', '2023-03-31', 'mape', 1)$$,
+                                   :exp, :mlm),
+    '23514', 'only declared metric names');
+SELECT pg_temp.expect_true((SELECT count(*) = 0 FROM dwh.v_latest_prediction), 'latest-prediction view reads');
+
 ROLLBACK;
 \o
 \echo 'All schema tests passed.'

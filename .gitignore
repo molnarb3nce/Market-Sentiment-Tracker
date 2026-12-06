@@ -9,3 +9,5 @@ pipeline/pipeline/.venv/
 __pycache__/
 .pytest_cache/
 
+# Generated analysis output (python -m mst_pipeline analysis / relevance-sample)
+reports/

@@ -1,0 +1,5 @@
+# FinBERT scoring (mst_pipeline.sentiment). Install torch first if you want the
+# CPU-only build on Linux:  pip install torch --index-url https://download.pytorch.org/whl/cpu
+# On Windows `pip install torch` already installs the CPU build.
+torch>=2.4
+transformers>=4.44

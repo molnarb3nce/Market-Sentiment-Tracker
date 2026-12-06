@@ -30,6 +30,7 @@ class StageArticle:
     retrieved_at: datetime
     raw_alpaca_id: int | None = None
     raw_hf_id: int | None = None
+    has_encoding_damage: bool = False
 
 
 def load_calendar(conn: psycopg.Connection) -> TradingCalendar:
@@ -53,8 +54,8 @@ def upsert_article(conn: psycopg.Connection, run_id: int, a: StageArticle) -> tu
         """INSERT INTO stage.news_article AS n
                (source_code, source_article_id, url, url_normalized, publisher, title, title_normalized,
                 summary, body, source_time, source_time_kind, published_date, published_precision,
-                provider_trading_date, retrieved_at, raw_alpaca_id, raw_hf_id, run_id)
-           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                provider_trading_date, retrieved_at, raw_alpaca_id, raw_hf_id, has_encoding_damage, run_id)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
            ON CONFLICT (source_code, source_article_id) DO UPDATE
               SET url = EXCLUDED.url, url_normalized = EXCLUDED.url_normalized,
                   publisher = EXCLUDED.publisher, title = EXCLUDED.title,
@@ -64,7 +65,8 @@ def upsert_article(conn: psycopg.Connection, run_id: int, a: StageArticle) -> tu
                   published_precision = EXCLUDED.published_precision,
                   provider_trading_date = EXCLUDED.provider_trading_date,
                   retrieved_at = EXCLUDED.retrieved_at, raw_alpaca_id = EXCLUDED.raw_alpaca_id,
-                  raw_hf_id = EXCLUDED.raw_hf_id, run_id = EXCLUDED.run_id, loaded_at = now(),
+                  raw_hf_id = EXCLUDED.raw_hf_id,
+                  has_encoding_damage = EXCLUDED.has_encoding_damage, run_id = EXCLUDED.run_id, loaded_at = now(),
                   session_date = NULL, session_bucket = NULL, session_rule_version = NULL
             WHERE (n.url, n.title, n.summary, n.body, n.source_time, n.published_date, n.provider_trading_date)
                   IS DISTINCT FROM
@@ -73,7 +75,8 @@ def upsert_article(conn: psycopg.Connection, run_id: int, a: StageArticle) -> tu
            RETURNING article_id""",
         (a.source_code, a.source_article_id, a.url, a.url_normalized, a.publisher, a.title,
          a.title_normalized, a.summary, a.body, a.source_time, a.source_time_kind, a.published_date,
-         a.published_precision, a.provider_trading_date, a.retrieved_at, a.raw_alpaca_id, a.raw_hf_id, run_id),
+         a.published_precision, a.provider_trading_date, a.retrieved_at, a.raw_alpaca_id, a.raw_hf_id,
+         a.has_encoding_damage, run_id),
     ).fetchone()
     if row:
         return row[0], True
@@ -127,23 +130,30 @@ def assign_pending_sessions(conn: psycopg.Connection, cal: TradingCalendar) -> i
     return assigned
 
 
-def mark_duplicates(conn: psycopg.Connection, run_id: int) -> int:
+def mark_duplicates(conn: psycopg.Connection, run_id: int, min_article_id: int = 0) -> int:
     """Flag articles of this run that repeat an earlier canonical article by
     normalised URL, or by normalised title on the same published date. The
-    earliest-loaded article stays canonical."""
+    earliest-loaded article stays canonical. min_article_id limits the check to
+    articles inserted after a known point (the HF loader calls this per file)."""
     return conn.execute(
         """UPDATE stage.news_article a
               SET duplicate_of_article_id = d.canonical_id
              FROM (SELECT n.article_id,
-                          (SELECT min(b.article_id)
-                             FROM stage.news_article b
-                            WHERE b.article_id < n.article_id
-                              AND b.duplicate_of_article_id IS NULL
-                              AND ((n.url_normalized IS NOT NULL AND b.url_normalized = n.url_normalized)
-                                   OR (b.title_normalized = n.title_normalized
-                                       AND b.published_date = n.published_date))) AS canonical_id
+                          least((SELECT min(b.article_id)
+                                   FROM stage.news_article b
+                                  WHERE n.url_normalized IS NOT NULL
+                                    AND b.url_normalized = n.url_normalized
+                                    AND b.article_id < n.article_id
+                                    AND b.duplicate_of_article_id IS NULL),
+                                (SELECT min(b.article_id)
+                                   FROM stage.news_article b
+                                  WHERE b.title_normalized = n.title_normalized
+                                    AND b.published_date = n.published_date
+                                    AND b.article_id < n.article_id
+                                    AND b.duplicate_of_article_id IS NULL)) AS canonical_id
                      FROM stage.news_article n
-                    WHERE n.run_id = %s AND n.duplicate_of_article_id IS NULL) d
+                    WHERE n.run_id = %s AND n.article_id >= %s
+                      AND n.duplicate_of_article_id IS NULL) d
             WHERE a.article_id = d.article_id AND d.canonical_id IS NOT NULL""",
-        (run_id,),
+        (run_id, min_article_id),
     ).rowcount

@@ -3,6 +3,11 @@ yfinance==1.8.0          # daily prices (decided in Phase 0)
 pandas>=2.2              # yfinance returns DataFrames
 requests>=2.31          # Alpaca news API (already pulled in by yfinance)
 psycopg[binary]>=3.2     # PostgreSQL driver; binary wheel avoids a local libpq build on Windows
+# History news (mst_pipeline.hf_news): read the Hugging Face dataset's parquet files
+huggingface_hub>=0.25
+pyarrow>=17
+# Direction experiment (mst_pipeline.ml)
+scikit-learn>=1.5
 # Local read-only data viewer (viewer_app.py)
 streamlit>=1.40
 # Tests
