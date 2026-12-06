@@ -22,5 +22,39 @@ services:
       timeout: 3s
       retries: 10
 
+  # Optional orchestration (Phase 4). Not started by a plain `docker compose up`.
+  # Set NIFI_USERNAME / NIFI_PASSWORD (12+ chars) in .env first; left empty, NiFi
+  # generates random credentials and prints them in `docker compose logs nifi`.
+  #   docker compose --profile nifi up -d --build
+  # UI: https://localhost:8443/nifi (self-signed certificate), login from .env.
+  nifi:
+    profiles: ["nifi"]
+    build:
+      context: .
+      dockerfile: nifi/Dockerfile
+    container_name: mst-nifi
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SINGLE_USER_CREDENTIALS_USERNAME: ${NIFI_USERNAME:-}
+      SINGLE_USER_CREDENTIALS_PASSWORD: ${NIFI_PASSWORD:-}
+      # The pipeline reads the rest of .env itself; inside Docker the database is
+      # reached by service name, which takes precedence over .env.
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      HF_HOME: /home/nifi/.cache/huggingface
+      TZ: America/New_York
+    ports:
+      - "127.0.0.1:8443:8443"
+    volumes:
+      - .:/opt/mst
+      - mst_hfcache:/home/nifi/.cache/huggingface
+      - mst_nifi_conf:/opt/nifi/nifi-current/conf
+      - mst_nifi_state:/opt/nifi/nifi-current/state
+
 volumes:
   mst_pgdata:
+  mst_hfcache:
+  mst_nifi_conf:
+  mst_nifi_state:
