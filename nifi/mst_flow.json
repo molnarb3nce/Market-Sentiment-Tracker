@@ -18,7 +18,7 @@
         "comments": "",
         "position": {
           "x": 200,
-          "y": 1200
+          "y": 1500
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -35,7 +35,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -59,7 +59,7 @@
         "comments": "",
         "position": {
           "x": 200,
-          "y": 1050
+          "y": 1350
         },
         "type": "org.apache.nifi.processors.standard.ExecuteStreamCommand",
         "bundle": {
@@ -80,7 +80,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -104,7 +104,7 @@
         "comments": "",
         "position": {
           "x": 620,
-          "y": 1050
+          "y": 1350
         },
         "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
         "bundle": {
@@ -120,7 +120,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -142,7 +142,7 @@
         "comments": "",
         "position": {
           "x": 620,
-          "y": 1190
+          "y": 1490
         },
         "type": "org.apache.nifi.processors.standard.RetryFlowFile",
         "bundle": {
@@ -161,7 +161,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "10 min",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -183,7 +183,7 @@
         "comments": "",
         "position": {
           "x": 1040,
-          "y": 1190
+          "y": 1490
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -200,7 +200,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -224,7 +224,7 @@
         "comments": "",
         "position": {
           "x": 1040,
-          "y": 1050
+          "y": 1350
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -241,7 +241,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -263,7 +263,7 @@
         "comments": "",
         "position": {
           "x": 200,
-          "y": 750
+          "y": 1050
         },
         "type": "org.apache.nifi.processors.standard.ExecuteStreamCommand",
         "bundle": {
@@ -284,7 +284,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -308,7 +308,7 @@
         "comments": "",
         "position": {
           "x": 620,
-          "y": 750
+          "y": 1050
         },
         "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
         "bundle": {
@@ -324,7 +324,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -346,7 +346,7 @@
         "comments": "",
         "position": {
           "x": 620,
-          "y": 890
+          "y": 1190
         },
         "type": "org.apache.nifi.processors.standard.RetryFlowFile",
         "bundle": {
@@ -365,7 +365,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "10 min",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -387,7 +387,7 @@
         "comments": "",
         "position": {
           "x": 1040,
-          "y": 890
+          "y": 1190
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -404,7 +404,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -428,7 +428,7 @@
         "comments": "",
         "position": {
           "x": 1040,
-          "y": 750
+          "y": 1050
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -445,7 +445,211 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "e1c6b144-73db-56ec-9c82-7b0a50d53a84",
+        "instanceIdentifier": "e1c6b144-73db-56ec-9c82-7b0a50d53a84",
+        "name": "Daily: attention",
+        "comments": "",
+        "position": {
+          "x": 200,
+          "y": 750
+        },
+        "type": "org.apache.nifi.processors.standard.ExecuteStreamCommand",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.13.0"
+        },
+        "properties": {
+          "Working Directory": "/opt/mst/pipeline",
+          "Command Path": "/opt/mst-venv/bin/python",
+          "Command Arguments Strategy": "Command Arguments Property",
+          "Command Arguments": "-m;mst_pipeline;attention",
+          "Argument Delimiter": ";",
+          "Ignore STDIN": "true",
+          "Max Attribute Length": "4000"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "schedulingPeriod": "0 sec",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "54ba0b09-4bdf-555f-a518-3f05428e91dc",
+        "instanceIdentifier": "54ba0b09-4bdf-555f-a518-3f05428e91dc",
+        "name": "Daily: attention exit code",
+        "comments": "",
+        "position": {
+          "x": 620,
+          "y": 750
+        },
+        "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.13.0"
+        },
+        "properties": {
+          "Routing Strategy": "Route to Property name",
+          "partial": "${execution.status:equals('1')}"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "schedulingPeriod": "0 sec",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "4fc2e3f4-8b43-5576-8c7f-64aaf3670ae8",
+        "instanceIdentifier": "4fc2e3f4-8b43-5576-8c7f-64aaf3670ae8",
+        "name": "Daily: attention retry",
+        "comments": "",
+        "position": {
+          "x": 620,
+          "y": 890
+        },
+        "type": "org.apache.nifi.processors.standard.RetryFlowFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.13.0"
+        },
+        "properties": {
+          "Retry Attribute": "flowfile.retries",
+          "Maximum Retries": "3",
+          "Penalize Retries": "true",
+          "Fail on Nonnumerical Overwrite": "false",
+          "Reuse Mode": "reset"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "schedulingPeriod": "0 sec",
+        "executionNode": "ALL",
+        "penaltyDuration": "10 min",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "21e34dbe-81c7-5075-b58e-b27b2da36230",
+        "instanceIdentifier": "21e34dbe-81c7-5075-b58e-b27b2da36230",
+        "name": "Daily: attention failed",
+        "comments": "",
+        "position": {
+          "x": 1040,
+          "y": 890
+        },
+        "type": "org.apache.nifi.processors.standard.LogMessage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.13.0"
+        },
+        "properties": {
+          "Log Level": "error",
+          "Log Prefix": "MST ",
+          "Log Message": "Daily: attention failed after retries (exit ${execution.status}): see etl.run and the NiFi bulletin. ${execution.error}"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "schedulingPeriod": "0 sec",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "8c33ca22-83b4-56c9-ab8a-603c17fa6bae",
+        "instanceIdentifier": "8c33ca22-83b4-56c9-ab8a-603c17fa6bae",
+        "name": "Daily: attention partial",
+        "comments": "",
+        "position": {
+          "x": 1040,
+          "y": 750
+        },
+        "type": "org.apache.nifi.processors.standard.LogMessage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.13.0"
+        },
+        "properties": {
+          "Log Level": "warn",
+          "Log Prefix": "MST ",
+          "Log Message": "Daily: attention finished partial: data loaded, see etl.rejected_record / etl.dq_check_result"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "schedulingPeriod": "0 sec",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -488,7 +692,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -528,7 +732,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -569,7 +773,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "10 min",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -608,7 +812,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -649,7 +853,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -692,7 +896,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -732,7 +936,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -773,7 +977,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "10 min",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -812,7 +1016,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -853,7 +1057,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -916,7 +1120,7 @@
         "comments": "",
         "position": {
           "x": 1700,
-          "y": 1500
+          "y": 1800
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -933,7 +1137,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -957,7 +1161,7 @@
         "comments": "",
         "position": {
           "x": 1700,
-          "y": 1350
+          "y": 1650
         },
         "type": "org.apache.nifi.processors.standard.ExecuteStreamCommand",
         "bundle": {
@@ -978,7 +1182,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1002,7 +1206,7 @@
         "comments": "",
         "position": {
           "x": 2120,
-          "y": 1350
+          "y": 1650
         },
         "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
         "bundle": {
@@ -1018,7 +1222,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1040,7 +1244,7 @@
         "comments": "",
         "position": {
           "x": 2120,
-          "y": 1490
+          "y": 1790
         },
         "type": "org.apache.nifi.processors.standard.RetryFlowFile",
         "bundle": {
@@ -1059,7 +1263,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "10 min",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1081,7 +1285,7 @@
         "comments": "",
         "position": {
           "x": 2540,
-          "y": 1490
+          "y": 1790
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -1098,7 +1302,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1122,7 +1326,7 @@
         "comments": "",
         "position": {
           "x": 2540,
-          "y": 1350
+          "y": 1650
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -1139,7 +1343,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1161,7 +1365,7 @@
         "comments": "",
         "position": {
           "x": 1700,
-          "y": 1050
+          "y": 1350
         },
         "type": "org.apache.nifi.processors.standard.ExecuteStreamCommand",
         "bundle": {
@@ -1182,7 +1386,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1206,7 +1410,7 @@
         "comments": "",
         "position": {
           "x": 2120,
-          "y": 1050
+          "y": 1350
         },
         "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
         "bundle": {
@@ -1222,7 +1426,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1244,7 +1448,7 @@
         "comments": "",
         "position": {
           "x": 2120,
-          "y": 1190
+          "y": 1490
         },
         "type": "org.apache.nifi.processors.standard.RetryFlowFile",
         "bundle": {
@@ -1263,7 +1467,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "10 min",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1285,7 +1489,7 @@
         "comments": "",
         "position": {
           "x": 2540,
-          "y": 1190
+          "y": 1490
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -1302,7 +1506,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1326,7 +1530,7 @@
         "comments": "",
         "position": {
           "x": 2540,
-          "y": 1050
+          "y": 1350
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -1343,7 +1547,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1365,7 +1569,7 @@
         "comments": "",
         "position": {
           "x": 1700,
-          "y": 750
+          "y": 1050
         },
         "type": "org.apache.nifi.processors.standard.ExecuteStreamCommand",
         "bundle": {
@@ -1386,7 +1590,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1410,7 +1614,7 @@
         "comments": "",
         "position": {
           "x": 2120,
-          "y": 750
+          "y": 1050
         },
         "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
         "bundle": {
@@ -1426,7 +1630,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1448,7 +1652,7 @@
         "comments": "",
         "position": {
           "x": 2120,
-          "y": 890
+          "y": 1190
         },
         "type": "org.apache.nifi.processors.standard.RetryFlowFile",
         "bundle": {
@@ -1467,7 +1671,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "10 min",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1489,7 +1693,7 @@
         "comments": "",
         "position": {
           "x": 2540,
-          "y": 890
+          "y": 1190
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -1506,7 +1710,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1530,7 +1734,7 @@
         "comments": "",
         "position": {
           "x": 2540,
-          "y": 750
+          "y": 1050
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -1547,7 +1751,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1569,7 +1773,7 @@
         "comments": "",
         "position": {
           "x": 1700,
-          "y": 450
+          "y": 750
         },
         "type": "org.apache.nifi.processors.standard.ExecuteStreamCommand",
         "bundle": {
@@ -1590,7 +1794,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1614,7 +1818,7 @@
         "comments": "",
         "position": {
           "x": 2120,
-          "y": 450
+          "y": 750
         },
         "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
         "bundle": {
@@ -1630,7 +1834,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1652,7 +1856,7 @@
         "comments": "",
         "position": {
           "x": 2120,
-          "y": 590
+          "y": 890
         },
         "type": "org.apache.nifi.processors.standard.RetryFlowFile",
         "bundle": {
@@ -1671,7 +1875,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "10 min",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1693,7 +1897,7 @@
         "comments": "",
         "position": {
           "x": 2540,
-          "y": 590
+          "y": 890
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -1710,7 +1914,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1734,7 +1938,7 @@
         "comments": "",
         "position": {
           "x": 2540,
-          "y": 450
+          "y": 750
         },
         "type": "org.apache.nifi.processors.standard.LogMessage",
         "bundle": {
@@ -1751,7 +1955,211 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "f81ef5cb-3a7b-5135-ab75-3c51b48fe5d8",
+        "instanceIdentifier": "f81ef5cb-3a7b-5135-ab75-3c51b48fe5d8",
+        "name": "History: attention",
+        "comments": "",
+        "position": {
+          "x": 1700,
+          "y": 450
+        },
+        "type": "org.apache.nifi.processors.standard.ExecuteStreamCommand",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.13.0"
+        },
+        "properties": {
+          "Working Directory": "/opt/mst/pipeline",
+          "Command Path": "/opt/mst-venv/bin/python",
+          "Command Arguments Strategy": "Command Arguments Property",
+          "Command Arguments": "-m;mst_pipeline;attention;--start;2021-01-01",
+          "Argument Delimiter": ";",
+          "Ignore STDIN": "true",
+          "Max Attribute Length": "4000"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "schedulingPeriod": "0 sec",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "original"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "b409571d-4f8a-580c-acbd-006e8977561c",
+        "instanceIdentifier": "b409571d-4f8a-580c-acbd-006e8977561c",
+        "name": "History: attention exit code",
+        "comments": "",
+        "position": {
+          "x": 2120,
+          "y": 450
+        },
+        "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.13.0"
+        },
+        "properties": {
+          "Routing Strategy": "Route to Property name",
+          "partial": "${execution.status:equals('1')}"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "schedulingPeriod": "0 sec",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "dc3ca436-a355-5ea1-84cb-c705e7e897e3",
+        "instanceIdentifier": "dc3ca436-a355-5ea1-84cb-c705e7e897e3",
+        "name": "History: attention retry",
+        "comments": "",
+        "position": {
+          "x": 2120,
+          "y": 590
+        },
+        "type": "org.apache.nifi.processors.standard.RetryFlowFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.13.0"
+        },
+        "properties": {
+          "Retry Attribute": "flowfile.retries",
+          "Maximum Retries": "3",
+          "Penalize Retries": "true",
+          "Fail on Nonnumerical Overwrite": "false",
+          "Reuse Mode": "reset"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "schedulingPeriod": "0 sec",
+        "executionNode": "ALL",
+        "penaltyDuration": "10 min",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "7c197f63-5bff-5ef5-8c82-6cf04dd13790",
+        "instanceIdentifier": "7c197f63-5bff-5ef5-8c82-6cf04dd13790",
+        "name": "History: attention failed",
+        "comments": "",
+        "position": {
+          "x": 2540,
+          "y": 590
+        },
+        "type": "org.apache.nifi.processors.standard.LogMessage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.13.0"
+        },
+        "properties": {
+          "Log Level": "error",
+          "Log Prefix": "MST ",
+          "Log Message": "History: attention failed after retries (exit ${execution.status}): see etl.run and the NiFi bulletin. ${execution.error}"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "schedulingPeriod": "0 sec",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "088fb917-610c-53e6-bd00-2a7aa1b3b8b5",
+        "instanceIdentifier": "088fb917-610c-53e6-bd00-2a7aa1b3b8b5",
+        "name": "History: attention partial",
+        "comments": "",
+        "position": {
+          "x": 2540,
+          "y": 450
+        },
+        "type": "org.apache.nifi.processors.standard.LogMessage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.13.0"
+        },
+        "properties": {
+          "Log Level": "warn",
+          "Log Prefix": "MST ",
+          "Log Message": "History: attention finished partial: data loaded, see etl.rejected_record / etl.dq_check_result"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "schedulingPeriod": "0 sec",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1794,7 +2202,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1834,7 +2242,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1875,7 +2283,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "10 min",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1914,7 +2322,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -1955,7 +2363,7 @@
         "style": {},
         "schedulingStrategy": "TIMER_DRIVEN",
         "schedulingPeriod": "0 sec",
-        "executionNode": "PRIMARY",
+        "executionNode": "ALL",
         "penaltyDuration": "30 sec",
         "yieldDuration": "1 sec",
         "bulletinLevel": "WARN",
@@ -2466,6 +2874,231 @@
         "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
       },
       {
+        "identifier": "95b469f6-c63c-523c-8c6b-c400405101dd",
+        "instanceIdentifier": "95b469f6-c63c-523c-8c6b-c400405101dd",
+        "name": "",
+        "source": {
+          "id": "e1c6b144-73db-56ec-9c82-7b0a50d53a84",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: attention"
+        },
+        "destination": {
+          "id": "54ba0b09-4bdf-555f-a518-3f05428e91dc",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: attention exit code"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "nonzero status"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "fb171c2f-4298-5128-bf75-1140796e5ba3",
+        "instanceIdentifier": "fb171c2f-4298-5128-bf75-1140796e5ba3",
+        "name": "",
+        "source": {
+          "id": "54ba0b09-4bdf-555f-a518-3f05428e91dc",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: attention exit code"
+        },
+        "destination": {
+          "id": "8c33ca22-83b4-56c9-ab8a-603c17fa6bae",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: attention partial"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "partial"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "da57ddc6-6f2d-5a36-9638-e661e6cd91e7",
+        "instanceIdentifier": "da57ddc6-6f2d-5a36-9638-e661e6cd91e7",
+        "name": "",
+        "source": {
+          "id": "54ba0b09-4bdf-555f-a518-3f05428e91dc",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: attention exit code"
+        },
+        "destination": {
+          "id": "4fc2e3f4-8b43-5576-8c7f-64aaf3670ae8",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: attention retry"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "unmatched"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "9c67a14e-3ec4-51d6-9c1e-885ba419a5bb",
+        "instanceIdentifier": "9c67a14e-3ec4-51d6-9c1e-885ba419a5bb",
+        "name": "",
+        "source": {
+          "id": "4fc2e3f4-8b43-5576-8c7f-64aaf3670ae8",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: attention retry"
+        },
+        "destination": {
+          "id": "e1c6b144-73db-56ec-9c82-7b0a50d53a84",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: attention"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retry"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "9046e7fc-dc40-5018-9b35-f02366af5805",
+        "instanceIdentifier": "9046e7fc-dc40-5018-9b35-f02366af5805",
+        "name": "",
+        "source": {
+          "id": "4fc2e3f4-8b43-5576-8c7f-64aaf3670ae8",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: attention retry"
+        },
+        "destination": {
+          "id": "21e34dbe-81c7-5075-b58e-b27b2da36230",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: attention failed"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retries_exceeded",
+          "failure"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "e67cd70a-287f-5052-a6f1-ab931beb2667",
+        "instanceIdentifier": "e67cd70a-287f-5052-a6f1-ab931beb2667",
+        "name": "",
+        "source": {
+          "id": "e1c6b144-73db-56ec-9c82-7b0a50d53a84",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: attention"
+        },
+        "destination": {
+          "id": "ab3541f9-38de-5479-8994-4f640fd0f033",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: sentiment"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "output stream"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "062d3d2f-e300-5749-b1b6-9e06d6b3fb00",
+        "instanceIdentifier": "062d3d2f-e300-5749-b1b6-9e06d6b3fb00",
+        "name": "",
+        "source": {
+          "id": "8c33ca22-83b4-56c9-ab8a-603c17fa6bae",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: attention partial"
+        },
+        "destination": {
+          "id": "ab3541f9-38de-5479-8994-4f640fd0f033",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "Daily: sentiment"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
         "identifier": "97493bc4-0f22-5d25-aab1-5b2b2ffe3027",
         "instanceIdentifier": "97493bc4-0f22-5d25-aab1-5b2b2ffe3027",
         "name": "",
@@ -2627,8 +3260,8 @@
         "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
       },
       {
-        "identifier": "ed41d6c2-956f-545d-a475-48fccffa3079",
-        "instanceIdentifier": "ed41d6c2-956f-545d-a475-48fccffa3079",
+        "identifier": "f8c9c125-3e01-5463-8e04-25998d081aaf",
+        "instanceIdentifier": "f8c9c125-3e01-5463-8e04-25998d081aaf",
         "name": "",
         "source": {
           "id": "66f392fc-3a2e-5a74-8d59-5dc038d53193",
@@ -2637,10 +3270,10 @@
           "name": "Daily: alpaca"
         },
         "destination": {
-          "id": "ab3541f9-38de-5479-8994-4f640fd0f033",
+          "id": "e1c6b144-73db-56ec-9c82-7b0a50d53a84",
           "type": "PROCESSOR",
           "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
-          "name": "Daily: sentiment"
+          "name": "Daily: attention"
         },
         "labelIndex": 1,
         "zIndex": 0,
@@ -2659,8 +3292,8 @@
         "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
       },
       {
-        "identifier": "449c7c4a-5155-523c-bcab-858f54ff8cc1",
-        "instanceIdentifier": "449c7c4a-5155-523c-bcab-858f54ff8cc1",
+        "identifier": "f57575f9-aeeb-51e1-9063-f7e53a796a0e",
+        "instanceIdentifier": "f57575f9-aeeb-51e1-9063-f7e53a796a0e",
         "name": "",
         "source": {
           "id": "d0578e72-2f83-5378-8bf5-d9b0376f8dc5",
@@ -2669,10 +3302,10 @@
           "name": "Daily: alpaca partial"
         },
         "destination": {
-          "id": "ab3541f9-38de-5479-8994-4f640fd0f033",
+          "id": "e1c6b144-73db-56ec-9c82-7b0a50d53a84",
           "type": "PROCESSOR",
           "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
-          "name": "Daily: sentiment"
+          "name": "Daily: attention"
         },
         "labelIndex": 1,
         "zIndex": 0,
@@ -3848,6 +4481,231 @@
         "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
       },
       {
+        "identifier": "557ce126-cb5c-52ca-b1bf-b19ae43a9ee7",
+        "instanceIdentifier": "557ce126-cb5c-52ca-b1bf-b19ae43a9ee7",
+        "name": "",
+        "source": {
+          "id": "f81ef5cb-3a7b-5135-ab75-3c51b48fe5d8",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: attention"
+        },
+        "destination": {
+          "id": "b409571d-4f8a-580c-acbd-006e8977561c",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: attention exit code"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "nonzero status"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "6069e76b-5130-50f9-a46e-f3ac1da7228a",
+        "instanceIdentifier": "6069e76b-5130-50f9-a46e-f3ac1da7228a",
+        "name": "",
+        "source": {
+          "id": "b409571d-4f8a-580c-acbd-006e8977561c",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: attention exit code"
+        },
+        "destination": {
+          "id": "088fb917-610c-53e6-bd00-2a7aa1b3b8b5",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: attention partial"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "partial"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "42b7db62-3ce8-5331-ba7d-906471676a9d",
+        "instanceIdentifier": "42b7db62-3ce8-5331-ba7d-906471676a9d",
+        "name": "",
+        "source": {
+          "id": "b409571d-4f8a-580c-acbd-006e8977561c",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: attention exit code"
+        },
+        "destination": {
+          "id": "dc3ca436-a355-5ea1-84cb-c705e7e897e3",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: attention retry"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "unmatched"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "32168bdb-5088-5625-a425-5c774f3a5025",
+        "instanceIdentifier": "32168bdb-5088-5625-a425-5c774f3a5025",
+        "name": "",
+        "source": {
+          "id": "dc3ca436-a355-5ea1-84cb-c705e7e897e3",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: attention retry"
+        },
+        "destination": {
+          "id": "f81ef5cb-3a7b-5135-ab75-3c51b48fe5d8",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: attention"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retry"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "70deea99-9f7f-5eb6-a5ed-e9ada08a67c3",
+        "instanceIdentifier": "70deea99-9f7f-5eb6-a5ed-e9ada08a67c3",
+        "name": "",
+        "source": {
+          "id": "dc3ca436-a355-5ea1-84cb-c705e7e897e3",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: attention retry"
+        },
+        "destination": {
+          "id": "7c197f63-5bff-5ef5-8c82-6cf04dd13790",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: attention failed"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "retries_exceeded",
+          "failure"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "04c95c99-dc0e-554f-b1a1-a29bb71a2c52",
+        "instanceIdentifier": "04c95c99-dc0e-554f-b1a1-a29bb71a2c52",
+        "name": "",
+        "source": {
+          "id": "f81ef5cb-3a7b-5135-ab75-3c51b48fe5d8",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: attention"
+        },
+        "destination": {
+          "id": "c5a1b4d8-6836-544a-bfef-d675fe9f0e18",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: sentiment"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "output stream"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
+        "identifier": "e8516cdf-2527-5d67-8571-577ea7f15d41",
+        "instanceIdentifier": "e8516cdf-2527-5d67-8571-577ea7f15d41",
+        "name": "",
+        "source": {
+          "id": "088fb917-610c-53e6-bd00-2a7aa1b3b8b5",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: attention partial"
+        },
+        "destination": {
+          "id": "c5a1b4d8-6836-544a-bfef-d675fe9f0e18",
+          "type": "PROCESSOR",
+          "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
+          "name": "History: sentiment"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 100,
+        "backPressureDataSizeThreshold": "100 MB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
+      },
+      {
         "identifier": "119f205c-d74e-5dc7-af92-8d9ac203192d",
         "instanceIdentifier": "119f205c-d74e-5dc7-af92-8d9ac203192d",
         "name": "",
@@ -4009,8 +4867,8 @@
         "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
       },
       {
-        "identifier": "bd43fdc6-4813-5dc6-948f-cca826ee3816",
-        "instanceIdentifier": "bd43fdc6-4813-5dc6-948f-cca826ee3816",
+        "identifier": "a583a51b-17f3-574a-a7a3-183af7b3ef75",
+        "instanceIdentifier": "a583a51b-17f3-574a-a7a3-183af7b3ef75",
         "name": "",
         "source": {
           "id": "1ad1822d-a74c-53e8-9ae8-4885572a347b",
@@ -4019,10 +4877,10 @@
           "name": "History: hf"
         },
         "destination": {
-          "id": "c5a1b4d8-6836-544a-bfef-d675fe9f0e18",
+          "id": "f81ef5cb-3a7b-5135-ab75-3c51b48fe5d8",
           "type": "PROCESSOR",
           "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
-          "name": "History: sentiment"
+          "name": "History: attention"
         },
         "labelIndex": 1,
         "zIndex": 0,
@@ -4041,8 +4899,8 @@
         "groupIdentifier": "d9ea6985-db2d-556d-bd08-7b7af9b5de30"
       },
       {
-        "identifier": "658e2de2-45f9-5629-9caa-2e20fff261d6",
-        "instanceIdentifier": "658e2de2-45f9-5629-9caa-2e20fff261d6",
+        "identifier": "60f1a898-f12b-5ad4-8f63-23b491fb856f",
+        "instanceIdentifier": "60f1a898-f12b-5ad4-8f63-23b491fb856f",
         "name": "",
         "source": {
           "id": "28bb1c60-9f0b-5aa9-93cb-40447b781468",
@@ -4051,10 +4909,10 @@
           "name": "History: hf partial"
         },
         "destination": {
-          "id": "c5a1b4d8-6836-544a-bfef-d675fe9f0e18",
+          "id": "f81ef5cb-3a7b-5135-ab75-3c51b48fe5d8",
           "type": "PROCESSOR",
           "groupId": "d9ea6985-db2d-556d-bd08-7b7af9b5de30",
-          "name": "History: sentiment"
+          "name": "History: attention"
         },
         "labelIndex": 1,
         "zIndex": 0,

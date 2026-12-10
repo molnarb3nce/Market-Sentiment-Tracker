@@ -14,4 +14,7 @@ RUN python3 -m venv /opt/mst-venv \
  && /opt/mst-venv/bin/pip install --no-cache-dir -r /tmp/mst/requirements.txt \
  && /opt/mst-venv/bin/pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
  && /opt/mst-venv/bin/pip install --no-cache-dir -r /tmp/mst/requirements-nlp.txt
+# The mst_hfcache volume is mounted here; Docker copies this ownership into a new
+# volume, so NiFi (user nifi) can download the FinBERT weights.
+RUN mkdir -p /home/nifi/.cache/huggingface && chown -R nifi:nifi /home/nifi/.cache
 USER nifi

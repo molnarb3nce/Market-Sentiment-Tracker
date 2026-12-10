@@ -19,7 +19,9 @@ retries, routing on the result and a visual, inspectable flow.
 
 Inside the container the pipeline reaches Postgres as host `postgres`
 (`POSTGRES_HOST` is set by compose and overrides `.env`). The FinBERT weights are
-cached in the `mst_hfcache` volume.
+cached in the `mst_hfcache` volume (the Dockerfile makes `/home/nifi/.cache` owned by
+`nifi`, so a new volume is writable; on a volume created before that change run
+`docker exec -u root mst-nifi chown -R nifi:nifi /home/nifi/.cache` once).
 
 ## The flow
 
@@ -28,8 +30,8 @@ not the JSON). One process group with two chains:
 
 | Chain | Trigger | Steps |
 |---|---|---|
-| Daily | CRON `0 30 23 * * ?` (23:30 New York, container TZ) | prices → alpaca → sentiment → dwh |
-| History | disabled; enable it and right-click → **Run Once** | hf → sentiment → dwh → ml → analysis |
+| Daily | CRON `0 30 23 * * ?` (23:30 New York, container TZ) | prices → alpaca → attention → sentiment → dwh |
+| History | disabled; enable it and right-click → **Run Once** | hf → attention (backfill from 2021-01-01) → sentiment → dwh → ml → analysis |
 
 Per step:
 

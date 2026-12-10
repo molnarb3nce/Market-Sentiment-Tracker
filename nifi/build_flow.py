@@ -6,9 +6,9 @@ icon in the dialog and choose mst_flow.json. Regenerate after editing:
 
 Layout (one process group):
 - Daily chain (CRON 23:30 New York, after the close and after Alpaca's evening
-  batch): prices -> alpaca -> sentiment -> dwh.
+  batch): prices -> alpaca -> attention -> sentiment -> dwh.
 - History chain (run on demand: right-click the trigger, "Run Once"):
-  hf -> sentiment -> dwh -> ml -> analysis.
+  hf -> attention (full backfill from 2021) -> sentiment -> dwh -> ml -> analysis.
 
 Each step is an ExecuteStreamCommand running `python -m mst_pipeline <step>`.
 Exit 0 goes to the next step. A non-zero exit is routed on execution.status:
@@ -45,13 +45,14 @@ def _id(name: str) -> str:
 
 
 def processor(name: str, kind: str, x: float, y: float, properties: dict, auto_terminate=(),
-              schedule=("TIMER_DRIVEN", "0 sec"), penalty="30 sec", state="ENABLED") -> str:
+              schedule=("TIMER_DRIVEN", "0 sec"), penalty="30 sec", state="ENABLED",
+              execution_node="ALL") -> str:
     pid = _id(name)
     processors.append({
         "identifier": pid, "instanceIdentifier": pid, "name": name, "comments": "",
         "position": {"x": x, "y": y}, "type": STD + kind, "bundle": BUNDLE,
         "properties": properties, "propertyDescriptors": {}, "style": {},
-        "schedulingStrategy": schedule[0], "schedulingPeriod": schedule[1], "executionNode": "PRIMARY",
+        "schedulingStrategy": schedule[0], "schedulingPeriod": schedule[1], "executionNode": execution_node,
         "penaltyDuration": penalty, "yieldDuration": "1 sec", "bulletinLevel": "WARN",
         "runDurationMillis": 0, "concurrentlySchedulableTaskCount": 1,
         "autoTerminatedRelationships": list(auto_terminate), "scheduledState": state,
@@ -128,14 +129,16 @@ def chain(name: str, steps: list[tuple[str, str]], y: float, trigger_schedule, t
     trigger = processor(f"{name}: trigger", "GenerateFlowFile", 200, y, {
         "File Size": "0B", "Batch Size": "1", "Data Format": "Text", "Unique FlowFiles": "false",
         "Character Set": "UTF-8",
-    }, schedule=trigger_schedule, state=trigger_state)
+        # NiFi allows "primary node only" just for processors without incoming connections.
+    }, schedule=trigger_schedule, state=trigger_state, execution_node="PRIMARY")
     connect(trigger, nxt, ["success"])
 
 
-chain("Daily", [("prices", "prices"), ("alpaca", "alpaca"), ("sentiment", "sentiment"), ("dwh", "dwh")],
+chain("Daily", [("prices", "prices"), ("alpaca", "alpaca"), ("attention", "attention"),
+                ("sentiment", "sentiment"), ("dwh", "dwh")],
       0, ("CRON_DRIVEN", "0 30 23 * * ?"), "ENABLED")
-chain("History", [("hf", "hf"), ("sentiment", "sentiment"), ("dwh", "dwh"), ("ml", "ml"),
-                  ("analysis", "analysis")],
+chain("History", [("hf", "hf"), ("attention", "attention;--start;2021-01-01"), ("sentiment", "sentiment"),
+                  ("dwh", "dwh"), ("ml", "ml"), ("analysis", "analysis")],
       0, ("TIMER_DRIVEN", "1 day"), "DISABLED")
 # Move the history chain to the right of the daily one.
 for p in processors:
