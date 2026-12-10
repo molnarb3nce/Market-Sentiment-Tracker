@@ -21,7 +21,7 @@ Postgres listens on `127.0.0.1:5432` only. Data lives in the `mst_pgdata` Docker
 volume; `docker compose down` keeps it, `docker compose down -v` deletes it.
 Migrations added later are not applied automatically to an existing volume.
 Apply a new one inside the container, for example:
-`docker compose exec -T postgres psql -U mst -d market_sentiment -v ON_ERROR_STOP=1 -f /docker-entrypoint-initdb.d/006_history_sentiment_ml.sql`
+`docker compose exec -T postgres psql -U mst -d market_sentiment -v ON_ERROR_STOP=1 -f /docker-entrypoint-initdb.d/007_wikipedia_attention.sql`
 
 ## Apply manually
 
@@ -34,7 +34,16 @@ psql -v ON_ERROR_STOP=1 -d <db> -f db/migrations/003_stage.sql
 psql -v ON_ERROR_STOP=1 -d <db> -f db/migrations/004_dwh.sql
 psql -v ON_ERROR_STOP=1 -d <db> -f db/migrations/005_reference_data.sql
 psql -v ON_ERROR_STOP=1 -d <db> -f db/migrations/006_history_sentiment_ml.sql
+psql -v ON_ERROR_STOP=1 -d <db> -f db/migrations/007_wikipedia_attention.sql
+psql -v ON_ERROR_STOP=1 -d <db> -f db/migrations/008_wikipedia_redirect_list.sql
 ```
+
+007 (Wikipedia attention) adds `raw.wikimedia_pageview_response`,
+`stage.wikipedia_pageviews_daily`, `dwh.fact_daily_attention`, the column
+`dwh.dim_stock.wikipedia_title`, the source row `wikimedia_pageviews`, and widens the
+`dim_source.source_type` check with `web_attention`. Rollback: drop the three tables
+and the column, delete the source row, restore the old check, delete its
+`etl.schema_migration` row (deletes the page-view data).
 
 006 is additive (new tables, one new column with a default, views). Rollback on a
 database that has used it: drop the three views, `dwh.fact_prediction`,
@@ -66,6 +75,7 @@ back. Prints `ok` per check and stops at the first failure.
 | `dwh.fact_daily_sentiment` | stock x trading session x source x model, only where news exists. No row means no news, not neutral. Ratios are Power BI measures over the counts. |
 | `dwh.fact_prediction` | ML experiment x model x stock x feature session t. Target: adj-close direction t -> next trading day. |
 | `dwh.fact_model_metric` | ML experiment x model x evaluation fold x metric (fold 0 = all test folds pooled). |
+| `dwh.fact_daily_attention` | stock x UTC calendar day (weekends included): English Wikipedia views of the company article plus the hand-checked redirects in `dim_stock.wikipedia_redirects` (migration 008), `views_avg_prev_60d` (mean of the previous 60 days, NULL with fewer than 30) and `attention_ratio` = views / that mean. `date_key` is a UTC day, not a trading session. |
 
 `daily_return_pct = (adj_close / previous trading day's adj_close - 1) * 100`.
 `sentiment_score = P(positive) - P(negative)`, in [-1, 1]; keep P(neutral) next to it,

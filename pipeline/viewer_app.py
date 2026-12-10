@@ -123,7 +123,9 @@ def decision_board() -> None:
     left, right = st.columns(2)
     window = left.selectbox("News window", list(ml.WINDOWS), index=1, key="board_window",
                             format_func=lambda w: {"history_2021_2023": "History 2021-2023",
-                                                   "live_alpaca": "Live (Alpaca, from 2026-04-29)"}[w])
+                                                   "live_alpaca": "Live (Alpaca, from 2026-04-29)",
+                                                   "all_2021_today": "All 2021-today (news only in the two "
+                                                                     "windows above)"}[w])
     try:
         model_key = ml.sentiment_model_key(connection(), "title")
     except SystemExit:
@@ -144,7 +146,8 @@ def decision_board() -> None:
     flagged = int(table["needs_attention"].sum()) if not table.empty else 0
     st.caption(f"{flagged} of {len(table)} stocks flagged. Normal = the stock's own previous "
                f"{decision.LOOKBACK} sessions. Flag: articles >= {decision.VOLUME_FLAG:g}x normal, or "
-               f"sentiment more than {decision.SENTIMENT_FLAG:g} standard deviations from normal.")
+               f"sentiment more than {decision.SENTIMENT_FLAG:g} standard deviations from normal, or "
+               f"Wikipedia views on the session's UTC day >= {decision.ATTENTION_FLAG:g}x the previous 60 days.")
     st.dataframe(table, hide_index=True)
 
     st.subheader("2. Sentiment and price over time")
@@ -166,6 +169,10 @@ def decision_board() -> None:
                "highest bucket moves clearly more than the others, news volume is a risk signal even "
                "though it does not tell the direction.")
     st.dataframe(decision.volume_vs_move(features), hide_index=True)
+    st.caption("The same question with Wikipedia attention, which also covers days without news. "
+               "'same UTC day' ends after the close, so those views can be a reaction to the move; "
+               "'days before session' is known before the open.")
+    st.dataframe(decision.attention_vs_move(features), hide_index=True)
 
     st.subheader("4. Can I trade on the direction?")
     metrics = query("""SELECT m.model_name, m.feature_set,

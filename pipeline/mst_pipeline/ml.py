@@ -20,14 +20,20 @@ Design
   falls inside the test period are purged.
 - Models: majority-class and previous-day-direction baselines, logistic
   regression on price features, logistic regression on price + sentiment
-  features, random forest on price + sentiment. Comparing the two logistic
-  regressions isolates the contribution of sentiment.
+  features, random forest on price + sentiment, and logistic regressions with
+  Wikipedia attention (price + attention, price + sentiment + attention).
+  Comparing each logistic regression with the price-only one isolates what
+  sentiment or attention adds.
+- Attention at t: mean daily Wikipedia views over the UTC days after the
+  previous session up to the day before t (a UTC day ends at 19:00/20:00 New
+  York, after the close, so day t itself is not known at the close of t),
+  relative to the previous 20 sessions. Missing attention counts as normal (0).
 - Days without news get news_count 0, has_news 0 and sentiment features 0; the
   has_news flag lets the model tell "no news" from "neutral news".
 
 Results are appended to dwh.ml_experiment / fact_prediction / fact_model_metric
 and printed. Run from the pipeline folder:
-  python -m mst_pipeline.ml [--window history_2021_2023|live_alpaca] [--variant title]
+  python -m mst_pipeline.ml [--window history_2021_2023|live_alpaca|all_2021_today] [--variant title]
 """
 
 from __future__ import annotations
@@ -51,10 +57,14 @@ WINDOWS = {
     # window -> (first feature date, last feature date, test period, training periods before first test)
     "history_2021_2023": ("2021-01-01", "2023-12-31", "Q", 4),
     "live_alpaca": ("2026-04-29", "2027-12-31", "M", 3),
+    # Attention covers the news gap too. Sentiment features are 0 (has_news 0)
+    # on gap days, so read sentiment results only in the two news windows.
+    "all_2021_today": ("2021-01-01", "2027-12-31", "Q", 4),
 }
 PRICE_FEATURES = ["ret_0", "ret_1", "ret_2", "ret_5d", "volatility_10d", "volume_ratio_20d"]
 SENTIMENT_FEATURES = ["has_news", "log_news_count", "avg_score", "pos_share", "neg_share",
                       "avg_score_3d", "log_news_count_3d"]
+ATTENTION_FEATURES = ["log_attention_ratio"]
 TARGET_RULE = "up = adj_close return from session t to the next trading day > 0 (zero counts as not up)"
 SEED = 42
 
@@ -80,7 +90,50 @@ def load_frame(conn, model_key: int) -> pd.DataFrame:
     )
     frame = pd.DataFrame(cur.fetchall(), columns=[c.name for c in cur.description])
     frame["full_date"] = pd.to_datetime(frame["full_date"])
-    return frame
+    return attach_attention(frame, load_attention(conn))
+
+
+def load_attention(conn) -> pd.DataFrame:
+    """Wikipedia views per stock and UTC calendar day."""
+    cur = conn.execute(
+        """SELECT s.ticker, d.full_date AS view_date, a.page_views::float8 AS page_views,
+                  a.attention_ratio::float8 AS attention_ratio
+             FROM dwh.fact_daily_attention a
+             JOIN dwh.dim_stock s USING (stock_key)
+             JOIN dwh.dim_date d USING (date_key)""")
+    attention = pd.DataFrame(cur.fetchall(), columns=["ticker", "view_date", "page_views", "attention_ratio"])
+    attention["view_date"] = pd.to_datetime(attention["view_date"])
+    return attention
+
+
+def attach_attention(frame: pd.DataFrame, attention: pd.DataFrame) -> pd.DataFrame:
+    """Add to each stock-session row
+    - attention_pre: mean daily views of the UTC days strictly before the
+      session and after the previous one (weekend days go to Monday). Known
+      before the session opens, so usable as a feature at the close.
+    - views_same_day / attention_ratio_same_day: the UTC day with the session's
+      date. It ends after the close, so it is for monitoring and association
+      only, never a prediction feature."""
+    frame = frame.copy()
+    if attention.empty:
+        frame["attention_pre"] = np.nan
+        frame["views_same_day"] = np.nan
+        frame["attention_ratio_same_day"] = np.nan
+        return frame
+    parts = []
+    for ticker, g in frame.sort_values("full_date").groupby("ticker", sort=False):
+        a = attention[attention["ticker"] == ticker].sort_values("view_date")
+        sessions = g[["full_date"]].rename(columns={"full_date": "session"})
+        mapped = pd.merge_asof(a, sessions, left_on="view_date", right_on="session",
+                               direction="forward", allow_exact_matches=False)
+        pre = mapped.dropna(subset=["session"]).groupby("session")["page_views"].mean()
+        same = a.set_index("view_date")
+        g = g.copy()
+        g["attention_pre"] = g["full_date"].map(pre)
+        g["views_same_day"] = g["full_date"].map(same["page_views"])
+        g["attention_ratio_same_day"] = g["full_date"].map(same["attention_ratio"])
+        parts.append(g)
+    return pd.concat(parts, ignore_index=True)
 
 
 def build_features(frame: pd.DataFrame) -> pd.DataFrame:
@@ -106,6 +159,9 @@ def build_features(frame: pd.DataFrame) -> pd.DataFrame:
         s3 = g["sum_score"].rolling(3, min_periods=1).sum()
         g["avg_score_3d"] = np.where(n3 > 0, s3 / n3.where(n3 > 0, 1), 0.0)
         g["log_news_count_3d"] = np.log1p(n3)
+        att = g["attention_pre"] if "attention_pre" in g else pd.Series(np.nan, index=g.index)
+        normal = att.shift(1).rolling(20, min_periods=10).mean()
+        g["log_attention_ratio"] = np.log(att / normal.where(normal > 0)).fillna(0.0)
         # Target: the next row of the same stock is the next trading day with a price.
         g["target_return"] = r.shift(-1)
         g["target_date"] = g["full_date"].shift(-1)
@@ -160,6 +216,11 @@ def model_specs():
          (lambda: RandomForestClassifier(n_estimators=300, max_depth=5, min_samples_leaf=50,
                                          random_state=SEED, n_jobs=-1),
           PRICE_FEATURES + SENTIMENT_FEATURES)),
+        ("logreg", "price_attention", "Logistic regression on price, volume and Wikipedia attention features.",
+         (logreg, PRICE_FEATURES + ATTENTION_FEATURES)),
+        ("logreg", "price_sentiment_attention",
+         "Logistic regression on price, volume, sentiment and Wikipedia attention features.",
+         (logreg, PRICE_FEATURES + SENTIMENT_FEATURES + ATTENTION_FEATURES)),
     ]
 
 
@@ -258,7 +319,8 @@ def store(conn, run_id: int, window: str, model_key: int, period: str, preds: pd
          f"walk-forward, expanding window, test period {period}, training rows with target in the test "
          f"period purged",
          f"price: {', '.join(PRICE_FEATURES)}; sentiment: {', '.join(SENTIMENT_FEATURES)}; "
-         f"no-news days have sentiment features 0 and has_news 0"),
+         f"attention: {', '.join(ATTENTION_FEATURES)} (UTC days before session t vs previous 20 sessions, "
+         f"0 when unknown); no-news days have sentiment features 0 and has_news 0"),
     ).fetchone()[0]
     keys = {}
     for name, feature_set, description, *_ in scores:

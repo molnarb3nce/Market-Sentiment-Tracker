@@ -1,6 +1,6 @@
 """Single entry point for schedulers (NiFi ExecuteStreamCommand) and manual runs.
 
-  python -m mst_pipeline daily        prices -> alpaca -> sentiment -> dwh
+  python -m mst_pipeline daily        prices -> alpaca -> attention -> sentiment -> dwh
   python -m mst_pipeline <step> ...   one step with its own options, e.g. `hf --max-files 2`
 
 Exit code: 0 only when every step finished with status 'succeeded'; 1 when a
@@ -19,6 +19,7 @@ from mst_pipeline.env import database_conninfo, load_env_file
 STEPS = {
     "prices": "mst_pipeline.prices",
     "alpaca": "mst_pipeline.alpaca",
+    "attention": "mst_pipeline.wikipedia",
     "hf": "mst_pipeline.hf_news",
     "sentiment": "mst_pipeline.sentiment",
     "dwh": "mst_pipeline.dwh",
@@ -31,12 +32,13 @@ log = logging.getLogger("mst_pipeline")
 
 
 def daily() -> int:
-    from mst_pipeline import alpaca, dwh, prices, sentiment
+    from mst_pipeline import alpaca, dwh, prices, sentiment, wikipedia
 
     conninfo = database_conninfo()
     worst = 0
     for name, step in [("prices", lambda: prices.run(conninfo, "2021-01-01", None)),
                        ("alpaca", lambda: alpaca.run(conninfo, None, None)),
+                       ("attention", lambda: wikipedia.run(conninfo, None, None)),
                        ("sentiment", lambda: sentiment.run(conninfo)),
                        ("dwh", lambda: dwh.run(conninfo))]:
         try:

@@ -203,6 +203,45 @@ SELECT pg_temp.expect_error(format($$INSERT INTO dwh.fact_model_metric VALUES (%
     '23514', 'only declared metric names');
 SELECT pg_temp.expect_true((SELECT count(*) = 0 FROM dwh.v_latest_prediction), 'latest-prediction view reads');
 
+-- 007: Wikipedia attention -------------------------------------------------------
+SELECT pg_temp.expect_true((SELECT count(*) = 10 FROM dwh.dim_stock WHERE wikipedia_title IS NOT NULL),
+    'every stock has a Wikipedia title');
+SELECT pg_temp.expect_true((SELECT count(*) = 10 FROM dwh.dim_stock WHERE cardinality(wikipedia_redirects) >= 1),
+    'every stock has a hand-checked redirect list');
+SELECT pg_temp.expect_true((SELECT source_type = 'web_attention' FROM dwh.dim_source
+                             WHERE source_code = 'wikimedia_pageviews'), 'Wikipedia source registered');
+INSERT INTO raw.wikimedia_pageview_response (run_id, ticker, article_title, request_start, request_end, http_status,
+                                             payload, payload_sha256, retrieved_at)
+VALUES (:rid, 'AAPL', 'Apple Inc.', '2023-01-01', '2023-01-31', 200, '{"items": []}', 'w1', now());
+SELECT raw_id AS wraw FROM raw.wikimedia_pageview_response \gset
+SELECT pg_temp.expect_error(format($$INSERT INTO raw.wikimedia_pageview_response (run_id, ticker, article_title,
+        request_start, request_end, http_status, payload, payload_sha256, retrieved_at)
+        VALUES (%s, 'AAPL', 'Apple Inc.', '2023-01-01', '2023-01-31', 200, '{}', 'w1', now())$$, :rid),
+    '23505', 'identical page-view response stored once');
+SELECT pg_temp.expect_error(format($$INSERT INTO raw.wikimedia_pageview_response (run_id, ticker, article_title,
+        request_start, request_end, http_status, payload, payload_sha256, retrieved_at)
+        VALUES (%s, 'AAPL', 'Apple Inc.', '2023-02-01', '2023-01-31', 200, '{}', 'w2', now())$$, :rid),
+    '23514', 'page-view request range must not be reversed');
+INSERT INTO stage.wikipedia_pageviews_daily (ticker, article_title, view_date, views, title_role, raw_id, run_id)
+VALUES ('AAPL', 'Apple Inc.', '2023-01-03', 1000, 'canonical', :wraw, :rid);
+SELECT pg_temp.expect_error(format($$INSERT INTO stage.wikipedia_pageviews_daily VALUES
+        ('AAPL', 'Apple Inc.', '2023-01-03', 5, 'canonical', %s, %s)$$, :wraw, :rid),
+    '23505', 'one page-view row per stock, title and day');
+SELECT pg_temp.expect_error(format($$INSERT INTO stage.wikipedia_pageviews_daily VALUES
+        ('AAPL', 'AAPL', '2023-01-03', -1, 'redirect', %s, %s)$$, :wraw, :rid),
+    '23514', 'views are not negative');
+SELECT pg_temp.expect_error(format($$INSERT INTO stage.wikipedia_pageviews_daily VALUES
+        ('AAPL', 'AAPL', '2023-01-03', 1, 'alias', %s, %s)$$, :wraw, :rid),
+    '23514', 'title role is canonical or redirect');
+SELECT source_key AS wsrc FROM dwh.dim_source WHERE source_code = 'wikimedia_pageviews' \gset
+INSERT INTO dwh.fact_daily_attention VALUES (:aapl, 20230103, :wsrc, 1000, 1, NULL, NULL);
+SELECT pg_temp.expect_error(format($$INSERT INTO dwh.fact_daily_attention VALUES (%s, 20230103, %s, 5, 1, NULL, NULL)$$,
+                                   :aapl, :wsrc),
+    '23505', 'one attention row per stock and day');
+SELECT pg_temp.expect_error(format($$INSERT INTO dwh.fact_daily_attention VALUES (%s, 20230104, %s, 5, 0, NULL, NULL)$$,
+                                   :aapl, :wsrc),
+    '23514', 'attention row needs at least one article title');
+
 ROLLBACK;
 \o
 \echo 'All schema tests passed.'

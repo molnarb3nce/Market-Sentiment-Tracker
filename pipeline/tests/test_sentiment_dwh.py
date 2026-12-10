@@ -169,12 +169,12 @@ def test_relevance_sample(migrated_db):
 
 
 @pytest.mark.parametrize("statuses, expected", [
-    (["succeeded"] * 4, 0),
-    (["succeeded", "partial", "succeeded", "succeeded"], 1),
-    (["succeeded", RuntimeError("down"), "succeeded", "partial"], 2),
+    (["succeeded"] * 5, 0),
+    (["succeeded", "partial", "succeeded", "succeeded", "succeeded"], 1),
+    (["succeeded", RuntimeError("down"), "succeeded", "succeeded", "partial"], 2),
 ])
 def test_daily_exit_code(monkeypatch, statuses, expected):
-    from mst_pipeline import __main__ as cli, prices
+    from mst_pipeline import __main__ as cli, prices, wikipedia
 
     calls = []
 
@@ -186,12 +186,12 @@ def test_daily_exit_code(monkeypatch, statuses, expected):
             return result
         return run
 
-    for (module, name), result in zip([(prices, "prices"), (alpaca, "alpaca"), (sentiment, "sentiment"),
-                                       (dwh, "dwh")], statuses, strict=True):
+    for (module, name), result in zip([(prices, "prices"), (alpaca, "alpaca"), (wikipedia, "attention"),
+                                       (sentiment, "sentiment"), (dwh, "dwh")], statuses, strict=True):
         monkeypatch.setattr(module, "run", fake(name, result))
     monkeypatch.setenv("MST_DATABASE_URL", "host=unused")
     assert cli.daily() == expected
-    assert calls == ["prices", "alpaca", "sentiment", "dwh"]  # a failed step does not stop later steps
+    assert calls == ["prices", "alpaca", "attention", "sentiment", "dwh"]  # a failed step does not stop later steps
 
 
 @pytest.mark.parametrize("window_index", [0, 1])

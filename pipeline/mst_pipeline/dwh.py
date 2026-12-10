@@ -7,7 +7,7 @@ STAGE basis disappeared (for example a pair that is no longer relevant after a
 rule change) is counted by a data-quality check and left for review.
 
 Order: trading-day flags -> prices -> sentiment model dim -> news dim ->
-article-level sentiment fact -> daily sentiment fact -> checks.
+article-level sentiment fact -> daily sentiment fact -> daily attention fact -> checks.
 
 Run from the pipeline folder:  python -m mst_pipeline.dwh
 """
@@ -139,6 +139,40 @@ ON CONFLICT (stock_key, date_key, source_key, model_key) DO UPDATE
        (EXCLUDED.news_count, EXCLUDED.positive_count, EXCLUDED.negative_count, EXCLUDED.sum_sentiment_score)
 """
 
+# Wikipedia views per stock and UTC day, summed over the article and the
+# hand-checked redirects in dim_stock.wikipedia_redirects (STAGE may hold other
+# titles from earlier loads; they are kept for lineage but not counted). The 60-day baseline uses only earlier days, so a spike does not
+# raise its own "normal"; it needs at least 30 loaded days.
+DAILY_ATTENTION = """
+WITH daily AS (
+    SELECT w.ticker, w.view_date, sum(w.views) AS views, count(*) AS titles
+      FROM stage.wikipedia_pageviews_daily w
+      JOIN dwh.dim_stock s ON s.ticker = w.ticker
+     WHERE w.title_role = 'canonical' OR w.article_title = ANY (s.wikipedia_redirects)
+     GROUP BY w.ticker, w.view_date
+), baseline AS (
+    SELECT d.*, avg(views) OVER prev AS avg_prev, count(*) OVER prev AS n_prev
+      FROM daily d
+    WINDOW prev AS (PARTITION BY ticker ORDER BY view_date
+                    RANGE BETWEEN INTERVAL '60 days' PRECEDING AND INTERVAL '1 day' PRECEDING)
+)
+INSERT INTO dwh.fact_daily_attention AS f
+       (stock_key, date_key, source_key, page_views, article_titles, views_avg_prev_60d, attention_ratio)
+SELECT s.stock_key, to_char(b.view_date, 'YYYYMMDD')::integer, src.source_key, b.views, b.titles,
+       CASE WHEN b.n_prev >= 30 THEN round(b.avg_prev, 2) END,
+       CASE WHEN b.n_prev >= 30 AND b.avg_prev > 0 THEN round(b.views / b.avg_prev, 4) END
+  FROM baseline b
+  JOIN dwh.dim_stock s ON s.ticker = b.ticker
+  JOIN dwh.dim_source src ON src.source_code = 'wikimedia_pageviews'
+ON CONFLICT (stock_key, date_key) DO UPDATE
+   SET source_key = EXCLUDED.source_key, page_views = EXCLUDED.page_views,
+       article_titles = EXCLUDED.article_titles, views_avg_prev_60d = EXCLUDED.views_avg_prev_60d,
+       attention_ratio = EXCLUDED.attention_ratio
+ WHERE (f.page_views, f.article_titles, f.views_avg_prev_60d, f.attention_ratio)
+       IS DISTINCT FROM
+       (EXCLUDED.page_views, EXCLUDED.article_titles, EXCLUDED.views_avg_prev_60d, EXCLUDED.attention_ratio)
+"""
+
 LOAD_STEPS = [
     ("dim_date.is_trading_day", TRADING_DAYS, ()),
     ("fact_stock_price", STOCK_PRICES, ()),
@@ -146,6 +180,7 @@ LOAD_STEPS = [
     ("dim_news", NEWS, ()),
     ("fact_news_sentiment", NEWS_SENTIMENT, ()),
     ("fact_daily_sentiment", DAILY_SENTIMENT, ()),
+    ("fact_daily_attention", DAILY_ATTENTION, ()),
 ]
 
 # (name, severity, description, SQL returning one count of failing rows)
@@ -182,6 +217,17 @@ CHECKS = [
           JOIN dwh.dim_news d USING (news_key) JOIN dwh.dim_stock s USING (stock_key)
          WHERE NOT EXISTS (SELECT 1 FROM stage.article_company c
                             WHERE c.article_id = d.article_id AND c.ticker = s.ticker AND c.is_relevant)"""),
+    ("attention_missing_day", "warning",
+     "calendar day without Wikipedia views inside a stock's loaded range (API gap or not yet published)",
+     """SELECT count(*) FROM (SELECT ticker, min(view_date) lo, max(view_date) hi
+                               FROM stage.wikipedia_pageviews_daily GROUP BY ticker) r
+          JOIN dwh.dim_date d ON d.full_date BETWEEN r.lo AND r.hi
+         WHERE NOT EXISTS (SELECT 1 FROM stage.wikipedia_pageviews_daily w
+                            WHERE w.ticker = r.ticker AND w.view_date = d.full_date)"""),
+    ("attention_extreme_spike", "warning",
+     "Wikipedia views above 20x the stock's previous 60-day mean (a real event, or bot traffic Wikimedia "
+     "did not filter: check before reading it as attention)",
+     "SELECT count(*) FROM dwh.fact_daily_attention WHERE attention_ratio > 20"),
     ("duplicate_in_dim_news", "error", "dim_news holds an article flagged as a duplicate",
      """SELECT count(*) FROM dwh.dim_news d JOIN stage.news_article n USING (article_id)
          WHERE n.duplicate_of_article_id IS NOT NULL"""),
@@ -195,6 +241,16 @@ CHECKS = [
     ("sentiment_score_matches_probs", "error", "score differs from P(positive) - P(negative)",
      """SELECT count(*) FROM dwh.fact_news_sentiment
          WHERE abs(sentiment_score - (p_positive - p_negative)) > 0.00000001"""),
+    ("attention_matches_stage", "error",
+     "fact_daily_attention page_views differs from the sum of its counted STAGE rows",
+     """SELECT count(*) FROM dwh.fact_daily_attention f
+          JOIN dwh.dim_stock s USING (stock_key) JOIN dwh.dim_date d USING (date_key)
+          FULL JOIN (SELECT w.ticker, w.view_date, sum(w.views) AS views
+                       FROM stage.wikipedia_pageviews_daily w JOIN dwh.dim_stock s ON s.ticker = w.ticker
+                      WHERE w.title_role = 'canonical' OR w.article_title = ANY (s.wikipedia_redirects)
+                      GROUP BY 1, 2) w
+            ON w.ticker = s.ticker AND w.view_date = d.full_date
+         WHERE f.page_views IS DISTINCT FROM w.views"""),
     ("session_not_trading_day", "error", "news assigned to a session date that is not a trading day",
      """SELECT count(*) FROM dwh.fact_news_sentiment f JOIN dwh.dim_date d USING (date_key)
          WHERE d.is_trading_day IS NOT TRUE"""),

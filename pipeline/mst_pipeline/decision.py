@@ -16,6 +16,7 @@ import pandas as pd
 LOOKBACK = 60          # sessions used as each stock's own "normal"
 VOLUME_FLAG = 2.0      # articles today >= 2x the stock's average -> unusual
 SENTIMENT_FLAG = 2.0   # |z| of today's sentiment vs the stock's own days with news
+ATTENTION_FLAG = 2.0   # Wikipedia views on the session's UTC day >= 2x the previous 60 days' mean
 
 
 def attention_table(frame: pd.DataFrame, as_of, lookback: int = LOOKBACK) -> pd.DataFrame:
@@ -39,12 +40,18 @@ def attention_table(frame: pd.DataFrame, as_of, lookback: int = LOOKBACK) -> pd.
             reasons.append(f"news volume {volume_ratio:.1f}x normal")
         if abs(z) >= SENTIMENT_FLAG:
             reasons.append(f"sentiment {'well above' if z > 0 else 'well below'} normal (z={z:+.1f})")
+        views = today.get("views_same_day", np.nan)
+        attention = today.get("attention_ratio_same_day", np.nan)
+        if pd.notna(attention) and attention >= ATTENTION_FLAG:
+            reasons.append(f"Wikipedia views {attention:.1f}x normal")
         rows.append({"ticker": ticker, "articles_today": n, "avg_articles": round(avg_n, 2),
                      "volume_ratio": round(volume_ratio, 2) if pd.notna(volume_ratio) else None,
                      "sentiment_today": round(score, 3) if pd.notna(score) else None,
                      "sentiment_normal": round(daily.mean(), 3) if len(daily) else None,
                      "sentiment_z": round(z, 2) if pd.notna(z) else None,
                      "return_today_pct": round(today["ret"], 2) if pd.notna(today["ret"]) else None,
+                     "wiki_views_today": int(views) if pd.notna(views) else None,
+                     "wiki_attention_ratio": round(attention, 2) if pd.notna(attention) else None,
                      "flag": "; ".join(reasons)})
     out = pd.DataFrame(rows)
     if out.empty:
@@ -82,3 +89,30 @@ def volume_vs_move(features: pd.DataFrame, buckets: int = 5) -> pd.DataFrame:
             .agg(stock_days=("abs_same", "size"), avg_rel_volume=("rel_volume", "mean"),
                  mean_abs_return_same_pct=("abs_same", "mean"), mean_abs_return_next_pct=("abs_next", "mean"))
             .round(3).reset_index())
+
+
+def attention_vs_move(features: pd.DataFrame, buckets: int = 5) -> pd.DataFrame:
+    """Mean absolute same-session return by Wikipedia attention bucket.
+
+    Two views of attention: the session's own UTC day (contemporaneous: it ends
+    after the close, so views can be a reaction to the move) and the UTC days
+    before the session (known before the open). Buckets are quintiles of the
+    attention ratio pooled over stocks; the ratio is relative to each stock's
+    own recent normal, so a heavily viewed company is not always "high"."""
+    columns = ["attention", "bucket", "stock_days", "avg_ratio", "mean_abs_return_same_pct"]
+    data = features.assign(prior=np.exp(features["log_attention_ratio"]).where(features["log_attention_ratio"] != 0))
+    out = []
+    for label, col in [("same UTC day", "attention_ratio_same_day"), ("days before session", "prior")]:
+        part = data.dropna(subset=[col, "ret_0"])
+        if len(part) < buckets:
+            continue
+        ranks = pd.qcut(part[col].rank(method="first"), buckets, labels=False)
+        grouped = (part.assign(bucket=[f"{int(b) + 1} {'lowest' if b == 0 else 'highest' if b == buckets - 1 else ''}"
+                                       .strip() for b in ranks], abs_ret=part["ret_0"].abs())
+                   .groupby("bucket")
+                   .agg(stock_days=("abs_ret", "size"), avg_ratio=(col, "mean"),
+                        mean_abs_return_same_pct=("abs_ret", "mean"))
+                   .round(3).reset_index())
+        grouped.insert(0, "attention", label)
+        out.append(grouped)
+    return pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=columns)

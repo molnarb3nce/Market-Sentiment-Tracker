@@ -118,7 +118,7 @@ def test_run_against_database(migrated_db):
                                   WHERE fold = 0 AND metric_name = 'accuracy'""").fetchone()[0]
         bad = conn.execute("SELECT count(*) FROM dwh.fact_prediction WHERE target_date_key <= date_key").fetchone()[0]
         preds = conn.execute("SELECT count(*) FROM dwh.v_latest_prediction").fetchone()[0]
-    assert n_models == 5 and pooled == 5 and bad == 0 and preds > 0
+    assert n_models == 7 and pooled == 7 and bad == 0 and preds > 0
 
 
 def test_run_without_sentiment_model_explains(migrated_db):
